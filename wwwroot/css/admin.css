@@ -1,0 +1,83 @@
+body {
+    font-family: 'Cairo',sans-serif;
+    background: #f5f7fa;
+    margin: 0;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #556B2F;
+    padding: 20px;
+}
+
+.logo {
+    color: white;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    transition: .3s;
+}
+
+    .sidebar a:hover {
+        background: #6d8738;
+    }
+
+.content {
+    flex: 1;
+    padding: 30px;
+}
+.dashboard-card {
+    border: none;
+    border-radius: 18px;
+    transition: .3s;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-6px);
+    }
+
+.card {
+    border-radius: 18px;
+}
+
+.card-header {
+    font-weight: bold;
+    background: white;
+}
+.admin-container {
+    display: flex;
+    min-height: 100vh;
+    direction: rtl;
+}
+
+.sidebar {
+    width: 260px;
+    min-height: 100vh;
+    background: #556B2F;
+    padding: 20px;
+    flex-shrink: 0;
+}
+
+.content {
+    flex: 1;
+    padding: 30px;
+    background: #f5f7fa;
+    min-height: 100vh;
+}
+
+.admin-action-card {
+    transition: .25s;
+}
+
+    .admin-action-card:hover {
+        transform: translateY(-6px);
+    }

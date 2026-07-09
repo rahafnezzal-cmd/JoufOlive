@@ -1,0 +1,32 @@
+body {
+    background: #fafbf8;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #eef5e7, #ffffff);
+    border: 1px solid #e3eadb;
+    border-radius: 30px;
+    padding: 85px 20px;
+}
+
+.hero-icon {
+    font-size: 70px;
+}
+
+.hero-section h1 {
+    color: #556B2F;
+    font-size: 52px;
+}
+
+.home-card {
+    transition: 0.3s ease;
+    background: #ffffff;
+}
+
+    .home-card:hover {
+        transform: translateY(-7px);
+    }
+
+.home-card-icon {
+    font-size: 42px;
+}

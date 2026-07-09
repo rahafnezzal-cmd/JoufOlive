@@ -1,0 +1,30 @@
+@model JoufOlive.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "تسجيل الدخول";
+}
+
+<h2>تسجيل الدخول</h2>
+
+<form asp-action="Login" method="post">
+    <div>
+        <label>البريد الإلكتروني</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email"></span>
+    </div>
+
+    <div>
+        <label>كلمة المرور</label>
+        <input asp-for="Password" class="form-control" />
+        <span asp-validation-for="Password"></span>
+    </div>
+
+    <div>
+        <input asp-for="RememberMe" />
+        <label>تذكرني</label>
+    </div>
+
+    <button type="submit" class="btn btn-primary mt-3">دخول</button>
+
+    <div asp-validation-summary="All" class="text-danger mt-3"></div>
+</form>

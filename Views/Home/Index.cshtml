@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["Title"] = "الرئيسية";
+}
+
+<section class="hero-section text-center mb-5">
+    <div class="container">
+        <div class="hero-icon mb-3">🫒</div>
+
+        <h1 class="fw-bold mb-3">زيتون الجوف</h1>
+
+        <p class="lead text-muted mb-4">
+            من مزارع الجوف إلى منزلك
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 mb-3">
+
+            <a asp-controller="Products"
+               asp-action="Index"
+               class="btn btn-success btn-lg rounded-pill px-5">
+                تصفح المنتجات
+            </a>
+
+            <a asp-controller="Account"
+               asp-action="Login"
+               class="btn btn-outline-success btn-lg rounded-pill px-5">
+                تسجيل الدخول
+            </a>
+
+        </div>
+
+        <p class="text-muted mb-0">
+            ليس لديك حساب؟
+            <a asp-controller="Account"
+               asp-action="Register"
+               class="text-success fw-bold text-decoration-none">
+                سجل هنا
+            </a>
+        </p>
+
+    </div>
+</section>
+
+<section class="container mb-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-5 mb-4">
+
+            <div class="home-card card border-0 shadow-sm rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="home-card-icon">🌿</div>
+
+                    <h5 class="fw-bold mt-3">
+                        انضم كشريك
+                    </h5>
+
+                    <p class="text-muted">
+                        للمزارع والمعاصر ومنتجي الجوف.
+                    </p>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-outline-success rounded-pill">
+                        دخول الشركاء
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-5 mb-4">
+
+            <div class="home-card card border-0 shadow-sm rounded-4">
+
+                <div class="card-body text-center p-4">
+
+                    <div class="home-card-icon">🔐</div>
+
+                    <h5 class="fw-bold mt-3">
+                        الإدارة والمتاجر
+                    </h5>
+
+                    <p class="text-muted">
+                        دخول الأدمن وأصحاب المتاجر.
+                    </p>
+
+                    <a asp-controller="Account"
+                       asp-action="Login"
+                       class="btn btn-dark rounded-pill">
+                        تسجيل الدخول
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>

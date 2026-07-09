@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - لوحة الإدارة</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+</head>
+
+<body>
+<div class="d-flex">
+
+    <aside class="sidebar">
+
+        <h3 class="logo">🫒 لوحة الإدارة</h3>
+
+        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">📊 لوحة التحكم</a>
+        <a asp-area="Admin" asp-controller="Vendors" asp-action="Index">🏪 إدارة المتاجر</a>
+        <a asp-area="Admin" asp-controller="Categories" asp-action="Index">📂 إدارة التصنيفات</a>
+        <a asp-area="Admin" asp-controller="Orders" asp-action="Index">📦 جميع الطلبات</a>
+        <a asp-area="Admin" asp-controller="Users" asp-action="Index">👥 المستخدمون</a>
+        <a asp-area="Admin" asp-controller="OliveBookings" asp-action="Index">🫒 مواعيد العصر</a>
+
+        <hr />
+
+        <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+            <button class="btn btn-danger w-100">تسجيل الخروج</button>
+        </form>
+
+    </aside>
+
+    <main class="content">
+        @RenderBody()
+    </main>
+
+</div>
+
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

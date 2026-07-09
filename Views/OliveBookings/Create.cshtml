@@ -1,0 +1,61 @@
+@model JoufOlive.ViewModels.CreateOliveBookingViewModel
+
+@{
+    ViewData["Title"] = "حجز موعد عصر";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow-sm border-0 rounded-4">
+            <div class="card-body p-5">
+
+                <div class="text-center mb-4">
+                    <div class="fs-1">🫒</div>
+                    <h2 class="fw-bold">حجز موعد عصر الزيتون</h2>
+                    <p class="text-muted">أرسل طلبك وسيتم مراجعته من إدارة المعصرة.</p>
+                </div>
+
+                <form asp-action="Create" method="post">
+                    <div asp-validation-summary="All" class="text-danger"></div>
+
+                    <div class="mb-3">
+                        <label>التاريخ</label>
+                        <input asp-for="BookingDate" type="date" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>الوقت</label>
+                        <select asp-for="BookingTime" class="form-control">
+                            <option value="">اختر الوقت</option>
+                            <option>08:00 AM</option>
+                            <option>10:00 AM</option>
+                            <option>12:00 PM</option>
+                            <option>02:00 PM</option>
+                            <option>04:00 PM</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label>كمية الزيتون بالكيلو</label>
+                        <input asp-for="OliveWeightKg" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>رقم الجوال</label>
+                        <input asp-for="Phone" class="form-control" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label>ملاحظات</label>
+                        <textarea asp-for="Notes" class="form-control" rows="3"></textarea>
+                    </div>
+
+                    <button class="btn btn-success w-100 rounded-pill">
+                        إرسال طلب الحجز
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>

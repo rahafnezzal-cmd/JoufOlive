@@ -1,0 +1,25 @@
+@model List<JoufOlive.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "المستخدمون";
+}
+
+<h2 class="mb-4">المستخدمون</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>الاسم</th>
+            <th>البريد</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.FullName</td>
+                <td>@user.Email</td>
+            </tr>
+        }
+    </tbody>
+</table>

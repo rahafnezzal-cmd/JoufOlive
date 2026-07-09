@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+
+	<data name="Home" xml:space="preserve">
+    <value>الرئيسية</value>
+  </data>
+
+	<data name="Products" xml:space="preserve">
+    <value>المنتجات</value>
+  </data>
+
+	<data name="MyOrders" xml:space="preserve">
+    <value>طلباتي</value>
+  </data>
+
+	<data name="BookPressing" xml:space="preserve">
+    <value>حجز عصر</value>
+  </data>
+
+	<data name="MyBookings" xml:space="preserve">
+    <value>حجوزاتي</value>
+  </data>
+
+	<data name="Login" xml:space="preserve">
+    <value>تسجيل الدخول</value>
+  </data>
+
+	<data name="Logout" xml:space="preserve">
+    <value>تسجيل الخروج</value>
+  </data>
+
+	<data name="Cart" xml:space="preserve">
+    <value>السلة</value>
+  </data>
+
+	<data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+
+	<data name="Arabic" xml:space="preserve">
+    <value>عربي</value>
+  </data>
+
+</root>

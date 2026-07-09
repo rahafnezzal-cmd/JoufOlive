@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+
+	<data name="Home" xml:space="preserve">
+    <value>Home</value>
+  </data>
+
+	<data name="Products" xml:space="preserve">
+    <value>Products</value>
+  </data>
+
+	<data name="MyOrders" xml:space="preserve">
+    <value>My Orders</value>
+  </data>
+
+	<data name="BookPressing" xml:space="preserve">
+    <value>Book Pressing</value>
+  </data>
+
+	<data name="MyBookings" xml:space="preserve">
+    <value>My Bookings</value>
+  </data>
+
+	<data name="Login" xml:space="preserve">
+    <value>Login</value>
+  </data>
+
+	<data name="Logout" xml:space="preserve">
+    <value>Logout</value>
+  </data>
+
+	<data name="Cart" xml:space="preserve">
+    <value>Cart</value>
+  </data>
+
+	<data name="English" xml:space="preserve">
+    <value>English</value>
+  </data>
+
+	<data name="Arabic" xml:space="preserve">
+    <value>Arabic</value>
+  </data>
+
+</root>

@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "تم الطلب";
+}
+
+<div class="alert alert-success">
+    تم إنشاء الطلب بنجاح.
+</div>
+
+<p>رقم الطلب: @ViewBag.OrderId</p>
+
+<a asp-controller="Products" asp-action="Index" class="btn btn-primary">
+    متابعة التسوق
+</a>

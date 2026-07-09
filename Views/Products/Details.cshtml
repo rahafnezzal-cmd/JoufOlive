@@ -1,0 +1,66 @@
+@model JoufOlive.Models.Product
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="row">
+    <div class="col-md-5">
+        @if (!string.IsNullOrEmpty(Model.ImageUrl))
+        {
+            <img src="@Model.ImageUrl" class="img-fluid rounded shadow-sm" />
+        }
+    </div>
+
+    <div class="col-md-7">
+        <h2>@Model.Name</h2>
+
+        <p class="text-muted">
+            @Model.Category?.Name - @Model.Vendor?.Name
+        </p>
+
+        <p>@Model.Description</p>
+
+        <hr />
+
+        <h5>اختيار الحجم</h5>
+
+        @if (!Model.Variants.Any())
+        {
+            <div class="alert alert-warning">
+                لا توجد أحجام أو أسعار لهذا المنتج.
+            </div>
+        }
+        else
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post">
+                <div class="mb-3">
+                    <label>الحجم</label>
+                    <select name="variantId" class="form-control">
+                        @foreach (var variant in Model.Variants)
+                        {
+                            <option value="@variant.Id">
+                                @variant.Size - @variant.Price ريال
+                            </option>
+                        }
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label>الكمية</label>
+                    <input type="number" name="quantity" value="1" min="1" class="form-control" />
+                </div>
+
+               <button type="submit" formaction="/Cart/Add" class="btn btn-outline-success">
+    إضافة للسلة
+</button>
+
+<button type="submit" formaction="/Cart/BuyNow" class="btn btn-success">
+    شراء الآن
+</button>
+            </form>
+        }
+
+        <a asp-action="Index" class="btn btn-secondary mt-3">رجوع</a>
+    </div>
+</div>

@@ -1,0 +1,65 @@
+@model JoufOlive.ViewModels.CreateVendorViewModel
+
+@{
+    ViewData["Title"] = "إضافة متجر";
+}
+
+<h2>إضافة متجر جديد</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <h4>بيانات الحساب</h4>
+
+    <div class="mb-3">
+        <label>البريد الإلكتروني</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>كلمة المرور</label>
+        <input asp-for="Password" class="form-control" />
+    </div>
+
+    <hr />
+
+    <h4>بيانات المتجر</h4>
+
+    <div class="mb-3">
+        <label>اسم المتجر</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>المدينة</label>
+        <input asp-for="City" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>رقم الجوال</label>
+        <input asp-for="Phone" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>الوصف</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label>نوع المتجر</label>
+
+        @foreach (var type in Model.VendorTypes)
+        {
+            <div class="form-check">
+                <input class="form-check-input"
+                       type="checkbox"
+                       name="SelectedVendorTypeIds"
+                       value="@type.Value" />
+                <label class="form-check-label">@type.Text</label>
+            </div>
+        }
+    </div>
+
+    <button type="submit" class="btn btn-success">حفظ</button>
+    <a asp-action="Index" class="btn btn-secondary">رجوع</a>
+</form>

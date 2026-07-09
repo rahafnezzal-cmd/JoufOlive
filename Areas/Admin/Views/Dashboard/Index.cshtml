@@ -1,0 +1,116 @@
+@{
+    ViewData["Title"] = "لوحة الإدارة";
+}
+
+<div class="mb-4">
+    <h2 class="fw-bold">لوحة الإدارة</h2>
+    <p class="text-muted">مركز التحكم الكامل لمنصة زيتون الجوف</p>
+</div>
+
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-4 text-center">
+            <div class="card-body p-4">
+                <div class="fs-1">📦</div>
+                <h1 class="text-success">@ViewBag.Products</h1>
+                <p class="mb-0">المنتجات</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-4 text-center">
+            <div class="card-body p-4">
+                <div class="fs-1">🏪</div>
+                <h1 class="text-success">@ViewBag.Vendors</h1>
+                <p class="mb-0">المتاجر</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-4 text-center">
+            <div class="card-body p-4">
+                <div class="fs-1">🛒</div>
+                <h1 class="text-success">@ViewBag.Orders</h1>
+                <p class="mb-0">الطلبات</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm border-0 rounded-4 text-center">
+            <div class="card-body p-4">
+                <div class="fs-1">👥</div>
+                <h1 class="text-success">@ViewBag.Customers</h1>
+                <p class="mb-0">المستخدمون</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="row g-4">
+
+    <div class="col-md-4">
+        <a asp-area="Admin" asp-controller="Vendors" asp-action="Index" class="text-decoration-none text-dark">
+            <div class="card shadow-sm border-0 rounded-4 h-100 admin-action-card">
+                <div class="card-body p-4 text-center">
+                    <div class="fs-1 mb-2">🏪</div>
+                    <h5 class="fw-bold">إدارة المتاجر</h5>
+                    <p class="text-muted small">عرض وإضافة متاجر المنصة</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-area="Admin" asp-controller="Categories" asp-action="Index" class="text-decoration-none text-dark">
+            <div class="card shadow-sm border-0 rounded-4 h-100 admin-action-card">
+                <div class="card-body p-4 text-center">
+                    <div class="fs-1 mb-2">📂</div>
+                    <h5 class="fw-bold">إدارة التصنيفات</h5>
+                    <p class="text-muted small">إضافة وتعديل تصنيفات المنتجات</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-area="Admin" asp-controller="Orders" asp-action="Index" class="text-decoration-none text-dark">
+            <div class="card shadow-sm border-0 rounded-4 h-100 admin-action-card">
+                <div class="card-body p-4 text-center">
+                    <div class="fs-1 mb-2">📦</div>
+                    <h5 class="fw-bold">جميع الطلبات</h5>
+                    <p class="text-muted small">متابعة طلبات العملاء</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-area="Admin" asp-controller="Users" asp-action="Index" class="text-decoration-none text-dark">
+            <div class="card shadow-sm border-0 rounded-4 h-100 admin-action-card">
+                <div class="card-body p-4 text-center">
+                    <div class="fs-1 mb-2">👥</div>
+                    <h5 class="fw-bold">المستخدمون</h5>
+                    <p class="text-muted small">عرض حسابات العملاء والشركاء</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-4">
+        <a asp-area="Admin" asp-controller="OliveBookings" asp-action="Index" class="text-decoration-none text-dark">
+            <div class="card shadow-sm border-0 rounded-4 h-100 admin-action-card">
+                <div class="card-body p-4 text-center">
+                    <div class="fs-1 mb-2">🫒</div>
+                    <h5 class="fw-bold">مواعيد العصر</h5>
+                    <p class="text-muted small">إدارة حجوزات عصر الزيتون</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+</div>

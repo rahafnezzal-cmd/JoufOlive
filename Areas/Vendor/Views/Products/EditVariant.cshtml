@@ -1,0 +1,38 @@
+@model JoufOlive.ViewModels.CreateProductVariantViewModel
+
+@{
+    ViewData["Title"] = "تعديل الحجم";
+}
+
+<h2>تعديل الحجم والسعر</h2>
+
+<form asp-action="EditVariant"
+      asp-route-id="@ViewBag.VariantId"
+      method="post"
+      class="card p-4 shadow-sm rounded-4">
+
+    <input type="hidden" asp-for="ProductId" />
+
+    <div class="mb-3">
+        <label>الحجم</label>
+        <input asp-for="Size" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>السعر</label>
+        <input asp-for="Price" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>الكمية</label>
+        <input asp-for="Quantity" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">حفظ التعديل</button>
+
+    <a asp-action="Variants"
+       asp-route-id="@Model.ProductId"
+       class="btn btn-secondary mt-2">
+        رجوع
+    </a>
+</form>

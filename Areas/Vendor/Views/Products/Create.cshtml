@@ -1,0 +1,36 @@
+@model JoufOlive.ViewModels.CreateProductViewModel
+
+@{
+    ViewData["Title"] = "إضافة منتج";
+}
+
+<h2>إضافة منتج جديد</h2>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label>اسم المنتج</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>الوصف</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+    <label>صورة المنتج</label>
+    <input asp-for="ImageFile" type="file" class="form-control" accept="image/*" />
+</div>
+
+    <div class="mb-3">
+        <label>التصنيف</label>
+        <select asp-for="CategoryId" asp-items="Model.Categories" class="form-control">
+            <option value="">اختاري التصنيف</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">حفظ</button>
+    <a asp-action="Index" class="btn btn-secondary">رجوع</a>
+</form>

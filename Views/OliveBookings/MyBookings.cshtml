@@ -1,0 +1,62 @@
+@model List<JoufOlive.Models.OliveBooking>
+
+@{
+    ViewData["Title"] = "حجوزاتي";
+}
+
+<h2 class="mb-4">حجوزاتي</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">لا توجد حجوزات حتى الآن.</div>
+}
+else
+{
+    <table class="table table-bordered bg-white">
+        <thead>
+            <tr>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>الكمية</th>
+                <th>الجوال</th>
+                <th>الحالة</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.BookingDate.ToString("yyyy-MM-dd")</td>
+                    <td>@booking.BookingTime</td>
+                    <td>@booking.OliveWeightKg كجم</td>
+                    <td>@booking.Phone</td>
+                    <td>
+                        @switch (booking.Status)
+                        {
+                            case "New":
+                                <span class="badge bg-warning text-dark">جديد</span>
+                                break;
+
+                            case "Confirmed":
+                                <span class="badge bg-success">تم التأكيد</span>
+                                break;
+
+                            case "Rejected":
+                                <span class="badge bg-danger">مرفوض</span>
+                                break;
+
+                            case "Completed":
+                                <span class="badge bg-primary">مكتمل</span>
+                                break;
+
+                            default:
+                                <span class="badge bg-secondary">@booking.Status</span>
+                                break;
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

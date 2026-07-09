@@ -1,0 +1,40 @@
+@model List<JoufOlive.Models.Vendor>
+
+@{
+    ViewData["Title"] = "إدارة المتاجر";
+}
+
+<h2>إدارة المتاجر</h2>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    إضافة متجر جديد
+</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>اسم المتجر</th>
+            <th>المدينة</th>
+            <th>البريد</th>
+            <th>الجوال</th>
+            <th>الأنواع</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var vendor in Model)
+        {
+            <tr>
+                <td>@vendor.Name</td>
+                <td>@vendor.City</td>
+                <td>@vendor.Email</td>
+                <td>@vendor.Phone</td>
+                <td>
+                    @foreach (var type in vendor.VendorVendorTypes)
+                    {
+                        <span class="badge bg-success">@type.VendorType?.Name</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

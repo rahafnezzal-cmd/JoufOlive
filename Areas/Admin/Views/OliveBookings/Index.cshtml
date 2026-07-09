@@ -1,0 +1,77 @@
+@model List<JoufOlive.Models.OliveBooking>
+
+@{
+    ViewData["Title"] = "مواعيد العصر";
+}
+
+<h2 class="mb-4">إدارة مواعيد عصر الزيتون</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">لا توجد حجوزات حتى الآن.</div>
+}
+else
+{
+    <table class="table table-bordered bg-white align-middle">
+        <thead>
+            <tr>
+                <th>العميل</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+                <th>الكمية</th>
+                <th>الجوال</th>
+                <th>الحالة</th>
+                <th>الإجراء</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var booking in Model)
+            {
+                <tr>
+                    <td>@booking.Customer.FullName</td>
+                    <td>@booking.BookingDate.ToString("yyyy-MM-dd")</td>
+                    <td>@booking.BookingTime</td>
+                    <td>@booking.OliveWeightKg كجم</td>
+                    <td>@booking.Phone</td>
+
+                    <td>
+                        @switch (booking.Status)
+                        {
+                            case "New":
+                                <span class="badge bg-warning text-dark">جديد</span>
+                                break;
+                            case "Confirmed":
+                                <span class="badge bg-success">تم التأكيد</span>
+                                break;
+                            case "Rejected":
+                                <span class="badge bg-danger">مرفوض</span>
+                                break;
+                            case "Completed":
+                                <span class="badge bg-primary">مكتمل</span>
+                                break;
+                            default:
+                                <span class="badge bg-secondary">@booking.Status</span>
+                                break;
+                        }
+                    </td>
+
+                    <td>
+                        <form asp-action="UpdateStatus" method="post" class="d-flex gap-2">
+                            <input type="hidden" name="id" value="@booking.Id" />
+
+                            <select name="status" class="form-select form-select-sm">
+                                <option value="New" selected="@(booking.Status == "New")">جديد</option>
+                                <option value="Confirmed" selected="@(booking.Status == "Confirmed")">تم التأكيد</option>
+                                <option value="Rejected" selected="@(booking.Status == "Rejected")">مرفوض</option>
+                                <option value="Completed" selected="@(booking.Status == "Completed")">مكتمل</option>
+                            </select>
+
+                            <button class="btn btn-success btn-sm">حفظ</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

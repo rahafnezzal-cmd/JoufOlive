@@ -1,0 +1,179 @@
+﻿@using System.Globalization
+@using Microsoft.AspNetCore.Mvc.Localization
+@inject IHtmlLocalizer<JoufOlive.SharedResource> Localizer
+
+@{
+    var isArabic = CultureInfo.CurrentCulture.Name.StartsWith("ar");
+    var dir = isArabic ? "rtl" : "ltr";
+    var lang = isArabic ? "ar" : "en";
+}
+
+<!DOCTYPE html>
+<html lang="@lang" dir="@dir">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - زيتون الجوف</title>
+
+    @if (isArabic)
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.rtl.min.css" />
+    }
+    else
+    {
+        <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    }
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+
+<body>
+<header>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold text-success"
+               asp-controller="Home"
+               asp-action="Index">
+                🫒 زيتون الجوف
+            </a>
+
+            <button class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbar">
+
+                <ul class="navbar-nav me-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-controller="Home"
+                           asp-action="Index">
+                            @Localizer["Home"]
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link"
+                           asp-controller="Products"
+                           asp-action="Index">
+                            @Localizer["Products"]
+                        </a>
+                    </li>
+
+                    @if (User.Identity?.IsAuthenticated == true &&
+                         User.IsInRole("Customer"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Orders"
+                               asp-action="Index">
+                                @Localizer["MyOrders"]
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="OliveBookings"
+                               asp-action="Create">
+                                @Localizer["BookPressing"]
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="OliveBookings"
+                               asp-action="MyBookings">
+                                @Localizer["MyBookings"]
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
+                <ul class="navbar-nav align-items-center">
+
+                    <li class="nav-item">
+                        @if (isArabic)
+                        {
+                            <a class="nav-link"
+                               asp-controller="Language"
+                               asp-action="SetLanguage"
+                               asp-route-culture="en-US"
+                               asp-route-returnUrl="@Context.Request.Path">
+                                @Localizer["English"]
+                            </a>
+                        }
+                        else
+                        {
+                            <a class="nav-link"
+                               asp-controller="Language"
+                               asp-action="SetLanguage"
+                               asp-route-culture="ar"
+                               asp-route-returnUrl="@Context.Request.Path">
+                                @Localizer["Arabic"]
+                            </a>
+                        }
+                    </li>
+
+                    <li class="nav-item me-3">
+                        @await Component.InvokeAsync("CartCount")
+                    </li>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <li class="nav-item">
+                            <form asp-controller="Account"
+                                  asp-action="Logout"
+                                  method="post"
+                                  class="d-inline">
+
+                                <button type="submit"
+                                        class="btn btn-link nav-link">
+                                    @Localizer["Logout"]
+                                </button>
+
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                @Localizer["Login"]
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container mt-4">
+    <main role="main">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="border-top text-center text-muted py-3 mt-5">
+    &copy; 2026 - زيتون الجوف
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+
+@await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

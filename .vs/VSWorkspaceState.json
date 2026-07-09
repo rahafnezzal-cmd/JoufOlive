@@ -1,0 +1,16 @@
+{
+  "ExpandedNodes": [
+    "",
+    "\\Areas",
+    "\\Areas\\Admin",
+    "\\Areas\\Admin\\Views",
+    "\\Areas\\Admin\\Views\\OliveBookings",
+    "\\Areas\\Admin\\Views\\Orders",
+    "\\Areas\\Admin\\Views\\Users",
+    "\\Resources",
+    "\\Views",
+    "\\Views\\OliveBookings"
+  ],
+  "SelectedNode": "\\Views\\Shared\\_Layout.cshtml",
+  "PreviewInSolutionExplorer": false
+}

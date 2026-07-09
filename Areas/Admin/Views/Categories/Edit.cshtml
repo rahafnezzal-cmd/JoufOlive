@@ -1,0 +1,20 @@
+@model JoufOlive.Models.Category
+
+@{
+    ViewData["Title"] = "تعديل تصنيف";
+}
+
+<h2 class="mb-4">تعديل تصنيف</h2>
+
+<form asp-action="Edit" method="post" class="card p-4 shadow-sm rounded-4">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label>اسم التصنيف</label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-success">حفظ التعديل</button>
+    <a asp-action="Index" class="btn btn-secondary mt-2">رجوع</a>
+</form>
